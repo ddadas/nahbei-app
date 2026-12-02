@@ -16,9 +16,11 @@ async function callClaude({ system, messages, model, maxTokens }) {
     // WICHTIG (3. Dez 2026, live beobachtet): Sonnet 5.5 denkt standardmässig —
     // ohne diese Zeile hat das Modell alle 250 max_tokens als Thinking-Token
     // verbraucht (stop_reason max_tokens, nur ein thinking-Block, text_len 0)
-    // und keine einzige Text-Zeile geliefert. Thinking ist für Kapitel 1
-    // unnütz (LLM-Report 29. Nov: Reasoning aus) und wird hier ausgeschaltet.
-    thinking: { type: 'disabled' },
+    // und keine einzige Text-Zeile geliefert. 'disabled' lehnt die API mit
+    // HTTP 400 ab: Dieses Modell verlangt {"type":"between_tools"} — es denkt
+    // nicht vor der Antwort, schreibt nur kurze Updates zwischen Tool-Calls
+    // (wir machen keine Tool-Calls, also kein Thinking im Output).
+    thinking: { type: 'between_tools' },
     system,
     messages,
   };
