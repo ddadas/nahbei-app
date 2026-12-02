@@ -1,0 +1,21 @@
+{
+  "name": "nahbei-app",
+  "version": "1.0.0",
+  "description": "Nahbei — die interaktive Liebesgeschichte. Eigenständige öffentliche Version (Node.js + Express, Claude Sonnet 5.5).",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "private": true,
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}

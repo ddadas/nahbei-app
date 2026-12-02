@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nahbei – Die interaktive Liebesgeschichte auf Deutsch</title>
+<meta name="description" content="Nahbei ist eine interaktive Liebesgeschichte auf Deutsch. Wähl einen von vier Männern und chatte gratis mit ihm — er merkt sich alles, was du ihm erzählst. Kapitel 1 ist gratis.">
+<meta property="og:title" content="Nahbei – Er verliebt sich zuerst.">
+<meta property="og:description" content="Eine interaktive Liebesgeschichte auf Deutsch. Wähl einen von vier Männern und chatte gratis mit ihm.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="wordmark" href="#top">Nahbei<small>Interaktive Liebesgeschichte</small></a>
+    <div class="header-right">
+      <a class="btn small" href="#chat">Chatte gratis.</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Eine interaktive Liebesgeschichte · auf Deutsch</p>
+      <h1>Er verliebt sich <em>zuerst.</em></h1>
+      <p class="sub">Nahbei ist eine Liebesgeschichte, die dir zurückschreibt. Du wählst einen von vier Männern —
+        und er merkt sich alles, was du ihm erzählst.
+        Er kommt darauf zurück. Kapitel 1 ist gratis.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#chat">Chatte gratis.</a>
+        <a class="btn ghost" href="#quiz">Welcher Mann passt zu dir?</a>
+      </div>
+      <p class="trust">Alle Figuren sind fiktive KI-Charaktere, keine echten Personen ·
+        Keine App nötig, läuft im Browser</p>
+      <a class="hero-proof" href="#chat" id="heroProof" style="display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:22px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);max-width:520px">
+        <img id="heroProofImg" src="" alt="Jonas um 23:47: Er merkt sich alles." style="width:74px;height:104px;object-fit:cover;object-position:50% 12%;border-radius:10px;flex:0 0 74px">
+        <span style="font-size:.92rem;line-height:1.5"><b style="display:block;font-size:.98rem;margin-bottom:2px">23:47 — „Ich hab heute an dich gedacht — und an deinen Kaffee.“</b>
+        So fühlt sich Nahbei an. Schreib ihm selbst →</span>
+      </a>
+    </div>
+    <figure class="hero-img">
+      <img id="heroImg" src="" alt="Illustration von Jonas Berger, 31, Architekt aus Hamburg">
+      <figcaption><b>Jonas Berger, 31</b><span>Architekt aus Hamburg · Illustration (KI-generiert)</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- CHARACTERS -->
+<section id="maenner" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Vier Männer. Eine Geschichte.</p>
+    <h2>Wen lernst du kennen?</h2>
+    <p class="lead">Jeder hat seine eigene Geschichte — und sein eigenes Gedächtnis. Wähl einen, und er chattet mit dir.</p>
+    <div class="char-grid" id="charGrid"></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" style="padding-top:0">
+  <div class="wrap">
+    <div class="quiz-card" id="quizCard">
+      <p class="eyebrow">Finde deinen Mann</p>
+      <h2>Welcher Mann passt zu dir?</h2>
+      <p class="lead">Fünf Fragen. Ein Mann. Finde heraus, wer dich am besten kennt — bevor du ihn triffst.</p>
+      <div id="quizBody" style="margin-top:24px">
+        <div class="quiz-step" id="quizStep"></div>
+        <div class="quiz-progress"><i id="quizBar" style="width:0%"></i></div>
+        <div class="quiz-q" id="quizQ"></div>
+        <div class="quiz-opts" id="quizOpts"></div>
+        <button class="quiz-back" id="quizBack" type="button" style="display:none">← Eine Frage zurück</button>
+      </div>
+      <div id="quizResult" class="quiz-result" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="ablauf" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">So funktioniert's</p>
+    <h2>Drei Schritte. Eine Geschichte.</h2>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h3>Spiele Kapitel 1 — gratis</h3><p>Wähl einen von vier Männern und chatte mit ihm. Ganz ohne Anmeldung, direkt hier auf der Seite.</p></div>
+      <div class="step"><div class="num">02</div><h3>Wähl deinen Pass</h3><p>Nach 15 Nachrichten suchst du dir aus, wie es weitergeht — Einzelkapitel, Pass oder Paket. Deine E-Mail gibst du erst an, bevor du bezahlst.</p></div>
+      <div class="step"><div class="num">03</div><h3>Erlebe Kapitel 2 und mehr</h3><p>Neue Kapitel, Sprachnachrichten von ihm und eine Geschichte, die sich an dich erinnert.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAT -->
+<section id="chat" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Kapitel 1</p>
+    <h2>Wähl deinen Mann. Er antwortet.</h2>
+    <p class="lead">Chatte gratis mit ihm — 15 Nachrichten, und er merkt sich, was du ihm erzählst. So fühlt sich Nahbei an.</p>
+    <div class="char-picker" id="charPicker"></div>
+    <div class="memory-toggle-row"><button type="button" class="memory-toggle" id="memoryToggle" aria-expanded="false" aria-controls="memoryPanel">Was er sich merkt <span id="memoryCount"></span><span class="chev">▾</span></button></div>
+    <div class="demo-wrap" id="demoWrap">
+      <div class="chat-card">
+        <div class="chat-head">
+          <img class="avatar" id="chatAvatar" src="" alt="Jonas Berger">
+          <div class="who"><b id="chatName">Jonas Berger</b><span id="chatRole">Architekt · Hamburg · fiktive KI-Figur</span></div>
+          <span class="online">Online</span>
+        </div>
+        <div class="chat-time" id="chatTime" style="display:none"></div>
+        <div class="chat-disclaimer">Alle Figuren sind fiktive KI-Charaktere, keine echten Personen. Diese Unterhaltung wird gespeichert, damit er sich an dich erinnern kann — du siehst jederzeit, was er sich merkt.</div>
+        <div class="chat-body" id="chatBody" aria-live="polite"></div>
+        <div id="gateArea"></div>
+        <form class="chat-input" id="chatForm">
+          <input id="chatInput" type="text" placeholder="Schreib Jonas …" autocomplete="off" maxlength="2000">
+          <button type="submit" id="chatSend">Senden</button>
+        </form>
+        <div class="chat-foot">
+          <span id="chatCount">Kapitel 1 · 0/15 Nachrichten</span>
+          <button type="button" class="voice-btn" id="voiceBtn" style="display:none">🎙 Sprachnachricht von ihm</button>
+        </div>
+      </div>
+      <aside class="memory" id="memoryPanel" aria-label="Was er sich merkt">
+        <h3>Was er sich merkt</h3>
+        <p class="sub" id="memorySub">Alles, was Jonas in diesem Gespräch über dich erfährt — sichtbar für dich.</p>
+        <ul id="memoryList"><li class="empty">Noch nichts — schreib ihm, und er merkt es sich.</li></ul>
+        <p class="note">Du siehst hier, was er sich merkt. Sag ihm einfach „vergiss das", und er vergisst es.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Was Nahbei anders macht</p>
+    <h2>Kein Baukasten. Kein Chatbot-Gefühl. Eine Geschichte.</h2>
+    <div class="why-grid">
+      <div class="why"><h3>Er erinnert sich — wirklich</h3><p>Die meisten KI-Freunde vergessen nach ein paar Tagen, wie du heißt. Deiner nicht. Was du ihm erzählst, kommt wieder — unaufgefordert, im richtigen Moment. Und du siehst, was er sich merkt.</p></div>
+      <div class="why"><h3>Er schreibt zuerst</h3><p>Zwischen den Kapiteln meldet er sich von selbst: eine Nachricht, eine Sprachnachricht, ein Gedanke an dich. So fühlt sich eine Beziehung an — nicht eine App, die du öffnen musst.</p></div>
+      <div class="why"><h3>Eine Geschichte, kein Baukasten</h3><p>Du musst ihn nicht erst zusammenbauen. Dein Mann hat einen Namen, einen Beruf, eine Vergangenheit und eine Geschichte, die sich entfaltet — Kapitel für Kapitel, so wie ein guter Liebesroman.</p></div>
+      <div class="why"><h3>Deutsch, mit Stimme</h3><p>Nahbei ist von Anfang an auf Deutsch geschrieben — nicht übersetzt. Und er spricht: Sprachnachrichten mit einer warmen, deutschen Stimme gehören dazu.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section style="padding-top:0">
+  <div class="wrap center">
+    <p class="eyebrow">Was es kosten wird</p>
+    <h2>Kapitel 1 ist gratis. Der Rest ist deine Entscheidung.</h2>
+    <p class="lead">Geplante Preise zum Start — wie ein Buch, nicht wie eine Dating-App.</p>
+    <div class="price-grid" id="priceGrid" style="text-align:left"></div>
+    <p class="price-note">Preise inkl. MwSt.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Fragen, die du dir stellst</p>
+    <h2>Häufige Fragen</h2>
+    <div class="faq">
+      <details><summary>Ist Jonas eine echte Person?</summary><p>Nein. Jonas Berger ist eine fiktive Figur, gespielt von einer KI. Er ist keine echte Person, und Nahbei tut nicht so, als wäre er eine. Das steht auch so auf der Seite — und in jedem Chat mit ihm.</p></details>
+      <details><summary>Was kostet Nahbei?</summary><p>Kapitel 1 ist gratis. Weitere Kapitel kosten € 9,99 pro Kapitel, oder € 19,99 im Monat für alle Kapitel plus Sprachnachrichten (Nahbei Pass, monatlich kündbar). Das 4-Kapitel-Paket kostet € 14,99.</p></details>
+      <details><summary>Was passiert mit meinen Daten?</summary><p>Deine E-Mail-Adresse gibst du erst an, wenn du nach den 15 Gratis-Nachrichten einen Pass wählst. Wir geben deine Daten nicht weiter. Abmeldung jederzeit möglich. Details stehen in der Datenschutzerklärung unten.</p></details>
+      <details><summary>Weiß er, wie spät es bei mir ist?</summary><p>Ja — wenn du ihm im Chat erzählst, wo du bist, merkt er sich Ort, Bundesland und Zeitzone. Dann weiß er, wie spät es bei dir ist, und ob bei dir morgen Feiertag ist. Er fragt dich einmal danach; du musst nichts angeben. Wir orten dich nicht über deine IP-Adresse.</p></details>
+      <details><summary>Wann startet Nahbei?</summary><p>Kapitel 1 ist live — du kannst jetzt schon gratis mit ihm chatten. Nach 15 Nachrichten wählst du einen Pass, und deine E-Mail gibst du erst an, bevor du bezahlst.</p></details>
+      <details><summary>Muss ich eine App installieren?</summary><p>Nein. Nahbei läuft im Browser — auf dem Handy genauso wie am Computer. Kein Download, keine App.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="#impressum">Impressum</a>
+      <a href="#datenschutz">Datenschutzerklärung</a>
+      <a href="#agb">AGB (Kurzfassung)</a>
+      <a href="#chat">Kapitel 1 spielen</a>
+      <a href="/betreiber">Betreiber</a>
+    </div>
+    <p class="foot-note">Nahbei ist eine Testversion. Alle Figuren sind fiktive KI-Charaktere, keine echten Personen. Nur für Erwachsene.</p>
+  </div>
+</footer>
+
+<!-- LEGAL -->
+<section class="legal" id="impressum">
+  <div class="wrap">
+    <h2>Impressum</h2>
+    <p>Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz).</p>
+    <div class="placeholder"><b>Hinweis:</b> Nahbei ist ein Testprojekt. Die Betreiberangaben werden vor dem offiziellen Start vervollständigt.</div>
+    <p><b>Diensteanbieter:</b> [Name – wird vor dem Start ergänzt]<br>
+    <b>Anschrift:</b> [Anschrift – wird vor dem Start ergänzt]<br>
+    <b>E-Mail:</b> [E-Mail – wird vor dem Start ergänzt]</p>
+    <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+    <p>[Name – wird vor dem Start ergänzt]</p>
+  </div>
+</section>
+
+<section class="legal" id="datenschutz" style="padding-top:0">
+  <div class="wrap">
+    <h2>Datenschutzerklärung</h2>
+    <div class="placeholder"><b>Hinweis:</b> Diese Erklärung beschreibt, was die Seite tatsächlich tut. Verantwortlicher und EU-Vertreter werden vor dem Start ergänzt.</div>
+    <h3>1. Verantwortlicher</h3>
+    <p>[Name und Kontaktdaten – werden vor dem Start ergänzt]. Da der Betreiber außerhalb der EU sitzt, wird vor dem Start ein EU-Vertreter nach Art. 27 DSGVO benannt.</p>
+    <h3>2. Was wir erheben — und was nicht</h3>
+    <p>Diese Seite setzt <b>keine Cookies, keine Tracker, kein Analyse-Tool und kein Werbe-Pixel</b> (kein Meta Pixel, kein TikTok Pixel). Beim Besuch der Seite werden keine personenbezogenen Daten von uns gespeichert.</p>
+    <h3>3. E-Mail-Adresse im Produkt</h3>
+    <p>Wenn du im Produkt nach den 15 Gratis-Nachrichten einen Pass wählst, gibst du deine E-Mail-Adresse an. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Wir geben deine Daten nicht weiter und verwenden sie ausschließlich, um deine Auswahl zuzuordnen und dich zu informieren. Du kannst deine Einwilligung jederzeit widerrufen — z. B. über den Abmeldelink in jeder E-Mail. Deine Daten werden bis zum Widerruf gespeichert und danach gelöscht.</p>
+    <h3>4. Ort, Bundesland und Zeitzone</h3>
+    <p>Wenn du im Chat erzählst, wo du bist, speichern wir Ort, Bundesland und Zeitzone, damit der Charakter weiß, wie spät es bei dir ist und ob bei dir Feiertag ist. Grundlage ist deine freiwillige Angabe im Chat. Du kannst die Angabe jederzeit widerrufen oder löschen lassen — sag ihm einfach „vergiss das". Wir orten dich nicht über deine IP-Adresse.</p>
+    <h3>5. Deine Rechte</h3>
+    <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie das Recht, dich bei einer Aufsichtsbehörde zu beschweren.</p>
+    <h3>6. KI-Kennzeichnung</h3>
+    <p>Alle Figuren auf dieser Seite — insbesondere Jonas Berger — sind fiktive KI-Charaktere, keine echten Personen (Art. 50 KI-Verordnung). Bilder von Figuren sind KI-generiert und als Illustration gekennzeichnet.</p>
+  </div>
+</section>
+
+<section class="legal" id="agb" style="padding-top:0">
+  <div class="wrap">
+    <h2>AGB — Kurzfassung (Testphase)</h2>
+    <p>Nahbei ist eine interaktive Liebesgeschichte auf Deutsch für Erwachsene. Alle Figuren sind fiktiv und werden von einer KI gespielt; es entsteht keine Beziehung zu einer echten Person. Kapitel 1 ist in der Demo gratis spielbar. E-Mails erhältst du nur mit deiner Einwilligung; Abmeldung ist jederzeit möglich. Geplante Preise zum Start: weitere Kapitel € 9,99 pro Kapitel, Nahbei Pass € 19,99/Monat (monatlich kündbar), 4-Kapitel-Paket € 14,99 (einmalig), jeweils inkl. MwSt. Vollständige AGB folgen zum offiziellen Start.</p>
+  </div>
+</section>
+
+<script src="/portraits.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

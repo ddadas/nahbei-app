@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Betreiber — Nahbei</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  .admin-wrap{max-width:1080px;margin:0 auto;padding:32px 20px}
+  .admin-grid{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+  .stat-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .stat-row:last-child{border-bottom:0}
+  .sess{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;background:#fff}
+  .sess:hover{border-color:var(--wine)}
+  .sess.sel{border-color:var(--wine);background:var(--rose)}
+  .sess .meta{font-size:.85rem;color:var(--muted)}
+  .badge{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px}
+  .badge.done{background:#E3F2E8;color:#1E5C34}
+  .badge.wait{background:#FFF3CD;color:#6B4E12}
+  .badge.err{background:#FBE3E3;color:#8B1E2D}
+  .badge.ok{background:#E3F2E8;color:#1E5C34}
+  .transcript{background:#FBF8F3;border:1px solid var(--line);border-radius:12px;padding:16px;max-height:480px;overflow-y:auto}
+  .transcript .line{margin-bottom:10px;font-size:.95rem}
+  .transcript .line b{color:var(--wine-dark)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+  .filters select,.filters input{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:.9rem;background:#fff}
+  @media (max-width:860px){.admin-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="admin-wrap">
+  <h1 class="serif" style="font-size:2rem;margin-bottom:4px">Nahbei — Betreiber</h1>
+  <p style="color:var(--muted);margin-bottom:24px">Auswertung und Chat-Ansicht. Besucherinnen sind pseudonymisiert („Besucherin #n").</p>
+
+  <div id="loginCard" class="card" style="max-width:420px">
+    <h3>Betreiber-Code</h3>
+    <p style="color:var(--muted);font-size:.95rem;margin:6px 0 14px">Der Code steht in den Railway-Variablen (OPERATOR_CODE).</p>
+    <div class="field"><input id="opCode" type="password" placeholder="Betreiber-Code" autocomplete="off"></div>
+    <div class="form-error" id="loginError"></div>
+    <button class="btn" id="loginBtn" type="button">Anmelden</button>
+  </div>
+
+  <div id="adminMain" style="display:none">
+    <div class="admin-grid">
+      <div>
+        <div class="card" style="margin-bottom:20px">
+          <h3>Statistik</h3>
+          <div id="statsBox"><p style="color:var(--muted)">Lädt …</p></div>
+        </div>
+        <div class="card">
+          <h3>Sessions</h3>
+          <div class="filters">
+            <select id="fChar"><option value="">Alle Männer</option><option value="jonas">Jonas</option><option value="leo">Leo</option><option value="elias">Elias</option><option value="noah">Noah</option></select>
+            <select id="fStatus"><option value="">Alle</option><option value="offen">Offen</option><option value="beendet">Beendet</option><option value="warteliste">Warteliste</option><option value="fehler">Fehler</option><option value="geprüft">Geprüft</option></select>
+            <input id="fSearch" type="text" placeholder="Suche (#Nr.)" style="width:110px">
+            <button class="btn small" id="fApply" type="button">Filtern</button>
+          </div>
+          <div id="sessList"></div>
+        </div>
+      </div>
+      <div class="card" id="detailCard">
+        <h3 id="detailTitle">Session wählen</h3>
+        <div id="detailBody"><p style="color:var(--muted)">Klicke links auf eine Session, um den Verlauf, das Gedächtnis und die Auswahl zu sehen.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var code = sessionStorage.getItem('nahbei_op') || '';
+  var loginCard = document.getElementById('loginCard');
+  var adminMain = document.getElementById('adminMain');
+  function headers() { return { 'x-operator-code': code }; }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function loadStats() {
+    fetch('/api/stats', { headers: headers() }).then(function (r) { return r.json(); }).then(function (s) {
+      document.getElementById('statsBox').innerHTML =
+        '<div class="stat-row"><span>Sessions</span><b>' + s.sessions + '</b></div>'
+        + '<div class="stat-row"><span>Nachrichten</span><b>' + s.messages + '</b></div>'
+        + '<div class="stat-row"><span>Beendet (15 Nachrichten)</span><b>' + s.beendet + '</b></div>'
+        + '<div class="stat-row"><span>Auf der Warteliste</span><b>' + s.waitlisted + '</b></div>'
+        + '<div class="stat-row"><span>Tor-Klicks: Einzel / Pass / Paket</span><b>' + s.gateClicks.einzel + ' / ' + s.gateClicks.pass + ' / ' + s.gateClicks.paket + '</b></div>'
+        + '<div class="stat-row"><span>Warteliste: Einzel / Pass / Paket</span><b>' + s.waitlistByChoice.einzel + ' / ' + s.waitlistByChoice.pass + ' / ' + s.waitlistByChoice.paket + '</b></div>'
+        + '<div class="stat-row"><span>Sessions je Mann</span><b>' + ['jonas', 'leo', 'elias', 'noah'].map(function (c) { return c + ': ' + (s.byCharacter[c] || 0); }).join(' · ') + '</b></div>';
+    });
+  }
+
+  function loadSessions() {
+    var q = new URLSearchParams();
+    var ch = document.getElementById('fChar').value;
+    var st = document.getElementById('fStatus').value;
+    var se = document.getElementById('fSearch').value.trim();
+    if (ch) q.set('character', ch);
+    if (st) q.set('status', st);
+    if (se) q.set('search', se.replace('#', ''));
+    fetch('/api/admin/sessions?' + q.toString(), { headers: headers() }).then(function (r) { return r.json(); }).then(function (j) {
+      var list = document.getElementById('sessList');
+      if (!j.sessions || !j.sessions.length) { list.innerHTML = '<p style="color:var(--muted)">Keine Sessions gefunden.</p>'; return; }
+      list.innerHTML = '';
+      j.sessions.forEach(function (s) {
+        var d = document.createElement('div');
+        d.className = 'sess';
+        d.innerHTML = '<b>' + esc(s.label) + '</b> · ' + esc(s.character)
+          + (s.chapterDone ? '<span class="badge done">beendet</span>' : '')
+          + (s.waitlisted ? '<span class="badge wait">Warteliste</span>' : '')
+          + (s.reviewStatus === 'fehler' ? '<span class="badge err">Fehler</span>' : '')
+          + (s.reviewStatus === 'geprüft' ? '<span class="badge ok">geprüft</span>' : '')
+          + '<div class="meta">' + s.userTurns + ' Nachrichten · ' + esc(s.gateChoice || 'keine Auswahl') + ' · ' + new Date(s.updatedAt).toLocaleString('de-DE') + '</div>';
+        d.onclick = function () { showSession(s.id, d); };
+        list.appendChild(d);
+      });
+    });
+  }
+
+  function showSession(id, el) {
+    document.querySelectorAll('.sess').forEach(function (x) { x.classList.remove('sel'); });
+    if (el) el.classList.add('sel');
+    fetch('/api/admin/sessions/' + id, { headers: headers() }).then(function (r) { return r.json(); }).then(function (s) {
+      document.getElementById('detailTitle').textContent = s.label + ' · ' + s.character;
+      var html = '<p style="color:var(--muted);font-size:.92rem">' + s.userTurns + ' Nachrichten · '
+        + (s.chapterDone ? 'Kapitel 1 beendet · ' : 'offen · ')
+        + 'Auswahl: ' + esc(s.gateChoice || 'keine') + ' · '
+        + (s.waitlisted && s.waitlist ? 'Warteliste: ' + esc(s.waitlist.email) + (s.waitlist.vorname ? ' (' + esc(s.waitlist.vorname) + ')' : '') : 'nicht auf der Warteliste')
+        + '</p>';
+      if (s.memory && s.memory.length) {
+        html += '<h3 style="margin-top:16px">Was er sich merkt</h3><ul style="list-style:none;display:grid;gap:6px;margin:8px 0">'
+          + s.memory.map(function (m) { return '<li style="background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.9rem"><b>' + esc(m.label) + ':</b> ' + esc(m.value) + '</li>'; }).join('') + '</ul>';
+      }
+      html += '<h3 style="margin-top:16px">Verlauf</h3><div class="transcript">'
+        + s.messages.map(function (m) { return '<div class="line"><b>' + (m.role === 'user' ? 'Sie' : s.character) + ':</b> ' + esc(m.content) + '</div>'; }).join('') + '</div>';
+      html += '<h3 style="margin-top:16px">Prüfung</h3>'
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">'
+        + '<button class="btn small" id="markOk" type="button">Als geprüft markieren</button>'
+        + '<button class="btn small ghost" id="markErr" type="button">Als Fehler markieren</button></div>'
+        + '<div class="field"><label for="reviewNote">Fehler-Notiz (optional)</label><input id="reviewNote" type="text" maxlength="1000" placeholder="Was ist falsch gelaufen?" value="' + esc(s.reviewNote || '') + '"></div>'
+        + '<p style="font-size:.85rem;color:var(--muted)" id="reviewMsg">' + (s.reviewStatus ? 'Status: ' + esc(s.reviewStatus) : 'Noch nicht geprüft.') + '</p>';
+      document.getElementById('detailBody').innerHTML = html;
+      document.getElementById('markOk').onclick = function () { setReview(id, 'geprüft'); };
+      document.getElementById('markErr').onclick = function () { setReview(id, 'fehler'); };
+    });
+  }
+
+  function setReview(id, status) {
+    var note = (document.getElementById('reviewNote') || {}).value || '';
+    fetch('/api/admin/sessions/' + id + '/review', {
+      method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, headers()),
+      body: JSON.stringify({ status: status, note: note }),
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      var m = document.getElementById('reviewMsg');
+      if (m) m.textContent = j.ok ? 'Gespeichert: ' + status : 'Fehler beim Speichern.';
+      loadSessions();
+    });
+  }
+
+  function login() {
+    code = document.getElementById('opCode').value.trim();
+    fetch('/api/stats', { headers: headers() }).then(function (r) {
+      if (!r.ok) throw new Error('forbidden');
+      return r.json();
+    }).then(function () {
+      sessionStorage.setItem('nahbei_op', code);
+      loginCard.style.display = 'none';
+      adminMain.style.display = 'block';
+      loadStats();
+      loadSessions();
+    }).catch(function () {
+      var e = document.getElementById('loginError');
+      e.style.display = 'block';
+      e.textContent = 'Falscher Code — oder der Betreiber-Bereich ist nicht eingerichtet.';
+    });
+  }
+
+  document.getElementById('loginBtn').addEventListener('click', login);
+  document.getElementById('opCode').addEventListener('keydown', function (e) { if (e.key === 'Enter') login(); });
+  document.getElementById('fApply').addEventListener('click', loadSessions);
+
+  if (code) {
+    document.getElementById('opCode').value = code;
+    login();
+  }
+})();
+</script>
+</body>
+</html>
