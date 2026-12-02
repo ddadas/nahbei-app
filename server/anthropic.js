@@ -13,6 +13,12 @@ async function callClaude({ system, messages, model, maxTokens }) {
   const body = {
     model: model || env.llmModel,
     max_tokens: maxTokens || 250,
+    // WICHTIG (3. Dez 2026, live beobachtet): Sonnet 5.5 denkt standardmässig —
+    // ohne diese Zeile hat das Modell alle 250 max_tokens als Thinking-Token
+    // verbraucht (stop_reason max_tokens, nur ein thinking-Block, text_len 0)
+    // und keine einzige Text-Zeile geliefert. Thinking ist für Kapitel 1
+    // unnütz (LLM-Report 29. Nov: Reasoning aus) und wird hier ausgeschaltet.
+    thinking: { type: 'disabled' },
     system,
     messages,
   };
