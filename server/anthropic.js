@@ -37,6 +37,15 @@ async function callClaude({ system, messages, model, maxTokens }) {
     .filter((b) => b.type === 'text')
     .map((b) => b.text)
     .join('');
+  // Diagnose: Warum eine Antwort leer ist, muss in den Server-Logs sichtbar sein
+  // (kein Schlüssel, keine Nachrichteninhalte — nur Antwort-Metadaten).
+  console.log('anthropic response', JSON.stringify({
+    model: data.model || body.model,
+    stop_reason: data.stop_reason || null,
+    content_types: (data.content || []).map((b) => b.type),
+    usage: data.usage || null,
+    text_len: text.length,
+  }));
   return {
     text,
     usage: data.usage || null,
