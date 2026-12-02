@@ -62,19 +62,6 @@
     }).join('');
   }
 
-  function renderTime() {
-    var el = document.getElementById('chatTime');
-    var tc = STATE && STATE.timeContext;
-    if (!tc || !tc.dateStr) { el.style.display = 'none'; return; }
-    var txt = 'Es ist ' + tc.dateStr + ', ' + tc.timeStr + ' Uhr bei dir';
-    if (tc.ort) txt += ' in ' + tc.ort;
-    txt += '.';
-    if (tc.todayHoliday) txt += ' Heute ist ' + tc.todayHoliday + '.';
-    else if (tc.tomorrowHoliday) txt += ' Morgen ist ' + tc.tomorrowHoliday + '.';
-    el.textContent = txt;
-    el.style.display = 'block';
-  }
-
   function renderHead() {
     var c = charById(CHAR);
     if (!c) return;
@@ -210,7 +197,6 @@
     renderHead();
     renderMessages();
     renderMemory();
-    renderTime();
     renderCount();
     renderVoice();
     renderGate();
