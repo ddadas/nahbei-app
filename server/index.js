@@ -238,17 +238,22 @@ app.post('/api/chat', rateLimit(60, 10 * 60 * 1000), async (req, res) => {
       chapterDone = true;
     }
 
-    // Gedächtnis-Extraktion nach jedem 5. Nutzer-Turn (im Hintergrund —
-    // die Antwort wartet nicht darauf; das Panel aktualisiert sich beim
-    // nächsten Abruf).
-    if (userTurns % 5 === 0 && !extracting.has(session.id)) {
+    // Gedächtnis-Extraktion nach jedem Nutzer-Turn — sie ist das
+    // Kernversprechen („Er merkt sich alles"). Sie wird abgewartet, damit
+    // das Panel in der Antwort schon aktuell ist (vorher: nur jeder 5.
+    // Turn, im Hintergrund, Panel bis zu 5 Turns veraltet).
+    if (!extracting.has(session.id)) {
       extracting.add(session.id);
-      const recent = (await db.listMessages(session.id)).slice(-12)
-        .map((m) => ({ role: m.role, content: m.content }));
-      extractMemory(memory, recent)
-        .then((updated) => db.updateMemory(session.id, updated))
-        .catch((e) => console.error('memory extract error', e.message))
-        .finally(() => extracting.delete(session.id));
+      try {
+        const recent = (await db.listMessages(session.id)).slice(-12)
+          .map((m) => ({ role: m.role, content: m.content }));
+        const updated = await extractMemory(memory, recent);
+        await db.updateMemory(session.id, updated);
+      } catch (e) {
+        console.error('memory extract error', e.message);
+      } finally {
+        extracting.delete(session.id);
+      }
     }
 
     const done = await db.getSessionById(session.id);

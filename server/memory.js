@@ -1,8 +1,8 @@
 'use strict';
 /**
- * Gedächtnis-Extraktion: nach jedem 5. Nutzer-Turn (und am Kapitelende) fasst
- * ein kleiner LLM-Call die letzten Nachrichten zu strukturiertem Gedächtnis
- * zusammen. Gespeichert wird NUR, was SIE selbst gesagt hat.
+ * Gedächtnis-Extraktion: nach jedem Nutzer-Turn fasst ein kleiner LLM-Call
+ * die letzten Nachrichten zu strukturiertem Gedächtnis zusammen. Gespeichert
+ * wird NUR, was SIE selbst gesagt hat.
  * Modell: claude-haiku-5-5 (günstig, laut LLM-Report für Zusammenfassungen
  * vorgesehen); fällt der Call aus, bleibt das bisherige Gedächtnis bestehen.
  */
@@ -35,9 +35,12 @@ function normalizeMemory(raw) {
 // Führt alte und neue Fakten zusammen: Neue Angaben gewinnen, fehlende
 // Angaben bleiben aus dem bisherigen Gedächtnis bestehen (die Extraktion
 // sieht nur die letzten 12 Nachrichten — ohne Merge würde alles Ältere
-// bei jeder Extraktion verloren gehen). Listen werden vereinigt.
+// bei jeder Extraktion verloren gehen). Fakten werden vereinigt, neue zuerst.
 // Ausnahme: Sagt sie „vergiss das" o. Ä., gilt die LLM-Antwort als Ganzes
 // (der Extraktions-Prompt weist den LLM dann an, den Fakt zu entfernen).
+// Offene Fragen ersetzt der Extraktor als Ganzes: Was sie inzwischen
+// beantwortet hat, führt er nicht mehr auf — ein Vereinigen würde
+// beantwortete Fragen für immer im Panel lassen.
 function mergeMemory(oldMem, newMem) {
   const old = oldMem || { ...EMPTY_MEMORY };
   const m = { ...EMPTY_MEMORY };
@@ -62,8 +65,10 @@ function mergeMemory(oldMem, newMem) {
     }
     return out;
   };
-  m.facts = union(old.facts, newMem.facts, 5);
-  m.open_threads = union(old.open_threads, newMem.open_threads, 3);
+  // Neue Fakten zuerst: sonst verdrängen alte Fakten neue, sobald 5 erreicht sind.
+  m.facts = union(newMem.facts, old.facts, 5);
+  // Der Extraktor führt nur noch offene Fragen auf (beantwortete streicht er).
+  m.open_threads = union(newMem.open_threads, [], 3);
   return m;
 }
 
@@ -120,4 +125,4 @@ function memoryItems(memory) {
   return items;
 }
 
-module.exports = { EMPTY_MEMORY, normalizeMemory, extractMemory, memoryItems };
+module.exports = { EMPTY_MEMORY, normalizeMemory, mergeMemory, extractMemory, memoryItems };

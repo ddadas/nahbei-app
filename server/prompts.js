@@ -75,6 +75,8 @@ Regeln:
 - Speichere NUR Fakten, die SIE selbst erzählt hat — niemals etwas, das der Charakter gesagt oder erfunden hat.
 - Erfinde nichts. Wenn eine Angabe fehlt, steht dort null bzw. eine leere Liste.
 - Wenn sie sagt „vergiss das" oder eine Angabe widerruft, entferne den betreffenden Fakt (gib ihn nicht mehr aus).
+- „drinks" ist, was sie trinkt und wie sie es nimmt (z. B. „Kaffee mit Zucker, ohne Milch" oder „Tee"), falls sie es sagt, sonst null.
+- „open_threads" enthält nur Fragen/Themen, die noch OFFEN sind: Hat sie eine offene Frage inzwischen beantwortet, führe sie NICHT mehr auf (z. B. „Kaffee oder Tee?" verschwindet, sobald sie sagt, dass sie Kaffee trinkt). Noch unbeantwortete offene Fragen aus dem bisherigen Gedächtnis bleiben stehen.
 - Adresse, Telefonnummer und Zahlungsdaten werden nie gespeichert.
 - „ort" ist ihre Stadt, falls sie sie nennt. „bundesland" ist ihr deutsches Bundesland als Kürzel (BW, BY, BE, BB, HB, HH, HE, MV, NI, NW, RP, SL, SN, ST, SH, TH), falls sie es nennt oder ihre Stadt eindeutig dort liegt, sonst null. „zeitzone" ist der IANA-Name ihrer Zeitzone (z. B. Europe/Berlin, America/New_York), falls sie einen Ort oder ein Land nennt, sonst null.
 - Führe das bisherige Gedächtnis fort und ergänze es um Neues aus den letzten Nachrichten. Fakten, die sie nicht mehr erwähnt, bleiben bestehen.
