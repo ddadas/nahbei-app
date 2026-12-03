@@ -9,10 +9,12 @@
  *   auch nicht nach der Wartelisten-Anmeldung (keine API-Kosten nach 15).
  * - Dann wählt sie zuerst ihre Option (Einzel 9,99 € / Pass 19,99 €/Monat /
  *   Paket 14,99 €, Klick wird für die Statistik gezählt).
- * - Erst wenn sie bezahlen will: Hinweis „Bezahlen kannst du noch nicht" +
- *   Wartelisten-Formular (E-Mail + optionaler Vorname), gewählte Option wird
- *   gespeichert. Danach Endkarte „Kapitel 1 ist zu Ende — du bist auf der
- *   Warteliste", ohne Eingabefeld.
+ * - Danach fragt das Formular nur nach der E-Mail (+ optionaler Vorname),
+ *   gewählte Option wird gespeichert — der Hinweis „Bezahlen kannst du
+ *   noch nicht" kommt erst NACH der E-Mail-Angabe, auf der Endkarte
+ *   „Kapitel 1 ist zu Ende — du bist auf der Warteliste", ohne Eingabefeld.
+ *   (Nutzer-Entscheid 3. Dez 2026: Hinweis vorher schreckt ab, bevor sie
+ *   ihre E-Mail hinterlässt.)
  * - Es gibt (noch) keine Bezahlseite / keinen Checkout.
  */
 const crypto = require('node:crypto');

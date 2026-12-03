@@ -112,8 +112,8 @@
     if (STATE.waitlisted) {
       var choice = (CONFIG.gateOptions || []).find(function (o) { return o.id === STATE.gateChoice; });
       wrap.innerHTML = '<div class="endcard"><b>Kapitel 1 ist zu Ende — du bist auf der Warteliste</b>'
-        + 'Wir melden uns bei dir, sobald du bezahlen kannst.'
-        + (choice ? ' Deine Auswahl: ' + esc(choice.title) + ' (' + esc(choice.price) + ').' : '')
+        + '<div class="gate-note" style="text-align:left"><b>Bezahlen kannst du noch nicht.</b><br>Wir melden uns bei dir, sobald du bezahlen kannst.</div>'
+        + (choice ? 'Deine Auswahl: ' + esc(choice.title) + ' (' + esc(choice.price) + ').' : '')
         + '</div>';
       gateArea.appendChild(wrap);
       return;
@@ -140,10 +140,9 @@
 
   function showWaitlistStep(el) {
     var choice = (CONFIG.gateOptions || []).find(function (o) { return o.id === STATE.gateChoice; });
-    el.innerHTML = '<div class="gate-note"><b>Bezahlen kannst du noch nicht.</b><br>'
-      + 'Trag dich hier ein, und wir melden uns, sobald du bezahlen kannst'
-      + (choice ? ' — deine Auswahl (' + esc(choice.title) + ', ' + esc(choice.price) + ') ist gespeichert.' : '.')
-      + '</div>'
+    el.innerHTML = '<p>Deine Auswahl'
+      + (choice ? ' (' + esc(choice.title) + ', ' + esc(choice.price) + ')' : '')
+      + ' ist gespeichert. Trag dich ein, damit wir dich erreichen können.</p>'
       + '<form id="waitForm"><div class="field"><label for="wlEmail">E-Mail-Adresse</label>'
       + '<input id="wlEmail" type="email" required placeholder="deine@email.de"></div>'
       + '<div class="field"><label for="wlName">Vorname (optional)</label>'
